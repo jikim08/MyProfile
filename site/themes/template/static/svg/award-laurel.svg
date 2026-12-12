@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#cfb176"/>
-      <stop offset="1" stop-color="#a88140"/>
-    </linearGradient>
     <g id="branch">
       <path d="M82 121C40 107 24 69 51 30" stroke="#b89352" stroke-width="1.4" stroke-linecap="round"/>
-      <g fill="url(#gold)">
+      <g fill="#b89352">
         <path d="M46 41C35 36 37 24 48 19C52 27 52 35 46 41Z"/>
         <path d="M41 54C28 52 24 42 27 33C37 36 43 43 41 54Z"/>
         <path d="M38 70C25 70 18 61 20 51C31 52 38 58 38 70Z"/>
@@ -23,7 +19,4 @@
   </defs>
   <use href="#branch"/>
   <use href="#branch" transform="translate(240 0) scale(-1 1)"/>
-  <path d="m120 15 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" fill="url(#gold)"/>
-  <path d="M102 121h12m12 0h12" stroke="#c8a96c" stroke-linecap="round"/>
-  <path d="m120 117 3 4-3 4-3-4Z" fill="#b89352"/>
 </svg>
