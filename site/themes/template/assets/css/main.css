@@ -1683,6 +1683,35 @@ main#content > .home-content {
   line-height: 1.4;
   letter-spacing: -0.04em;
 }
+
+.project-detail-body .project-figure {
+  margin: 32px auto;
+}
+
+.project-detail-body .project-figure img {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.project-detail-body .project-figure figcaption {
+  margin-top: 10px;
+  color: #747b85;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.project-detail-body .project-figure figcaption p {
+  margin: 0;
+}
+
+.project-detail-body .project-figure--compact {
+  max-width: 520px;
+}
+
 .projects-hero .projects-hero-link,
 .projects-hero .projects-hero-link:visited {
   color: inherit;

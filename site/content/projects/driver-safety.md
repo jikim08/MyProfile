@@ -25,6 +25,8 @@ DH오토웨어와 연계하여 카메라 영상과 ECG·PPG 생체신호로 운�
 위험 상태에서는 비상등 점등과 감속, 갓길 정차에 이어
 운전자 위치와 상태를 관제 화면으로 전달하는 흐름을 구현했습니다.
 
+{{< figure src="/images/projects/driver-safety/system-overview.webp" link="/images/projects/driver-safety/system-overview.webp" alt="영상·생체신호 입력에서 상태 판단, Unity 차량 대응, e-Call로 이어지는 시스템 구성도" caption="영상·생체신호 분석부터 차량 대응과 긴급 연락까지 연결한 전체 시스템 구성" class="project-figure" width="1600" height="743" loading="lazy" >}}
+
 ## 시스템 구성
 
 ### 영상·생체신호 수집과 상태 판단
@@ -32,6 +34,8 @@ DH오토웨어와 연계하여 카메라 영상과 ECG·PPG 생체신호로 운�
 ECG·PPG 센서와 카메라를 연결하고,
 Arduino Nano와 Raspberry Pi를 활용해 신호를 수집했습니다.
 수집한 영상과 생체신호는 PC에서 실시간으로 확인할 수 있도록 구성했습니다.
+
+{{< figure src="/images/projects/driver-safety/sensor-hardware.webp" link="/images/projects/driver-safety/sensor-hardware.webp" alt="ECG·PPG 센서와 Raspberry Pi를 연결한 핸들 및 모니터링 장비" caption="센서와 Raspberry Pi를 연결한 핸들 기반 실험 환경" class="project-figure" width="1600" height="1200" loading="lazy" >}}
 
 영상에서는 YOLO26n·YOLO26n-pose와 MediaPipe Face Mesh·Hands로
 눈 감김, 머리 방향, 상체 움직임, 손동작과 물체 정보를 추출했습니다.
@@ -58,6 +62,8 @@ Arduino Nano와 Raspberry Pi를 활용해 신호를 수집했습니다.
 차속·조향각·가속페달 입력 등을 바탕으로 급가속과 급조향을 감지하고,
 가속 제한과 조향 보정이 작동하도록 구현했습니다.
 
+{{< figure src="/images/projects/driver-safety/integrated-demo.webp" link="/images/projects/driver-safety/integrated-demo.webp" alt="운전자 영상·생체신호 모니터링 화면과 Unity 주행 시뮬레이션을 함께 실행한 모습" caption="운전자 상태 판단 결과와 Unity 차량 대응을 연결한 통합 시연 화면" class="project-figure" width="1600" height="855" loading="lazy" >}}
+
 ### MQTT 기반 e-Call
 
 위험 상황이 발생하면 Raspberry Pi에서 긴급 메시지를 생성하고,
@@ -66,6 +72,8 @@ Eclipse Mosquitto MQTT 브로커를 통해 관제 화면으로 전달했습니�
 메시지에는 발생 시각, 운전자 상태와 판단 사유, 심박수,
 차량 위치와 진행 방향, 차량 정보 등을 담았습니다.
 운전자 이미지는 사전 동의 여부에 따라 사용하도록 구성했습니다.
+
+{{< figure src="/images/projects/driver-safety/ecall-dashboard.webp" link="/images/projects/driver-safety/ecall-dashboard.webp" alt="테스트 긴급 알림의 상태·사유·심박·가상 위치·차량 정보를 표시한 e-Call 수신 화면" caption="테스트 시나리오의 상태·위치·차량 정보를 전달받은 e-Call 관제 화면" class="project-figure project-figure--compact" width="1077" height="1200" loading="lazy" >}}
 
 ## 담당한 부분
 
@@ -85,6 +93,8 @@ Python의 상태 판단 결과가 차량 동작으로 이어지도록 연동했�
 정상 운전, 졸음운전 모사, 전방주시 이탈, 응급상황 모사 시나리오를 구성해
 상태 판단부터 차량 대응과 e-Call 전송까지 연결되는 흐름을 시연했습니다.
 
+{{< figure src="/images/projects/driver-safety/company-demo.webp" link="/images/projects/driver-safety/company-demo.webp" alt="DH오토웨어 기업 미팅에서 프로젝트 결과를 발표하고 시스템을 시연하는 모습" caption="기업 미팅에서 진행한 프로젝트 결과 발표와 시스템 시연" class="project-figure" width="1440" height="1200" loading="lazy" >}}
+
 발표자료에 정리한 모델 평가 결과는 다음과 같습니다.
 
 | 평가 항목 | 결과 |
@@ -93,9 +103,5 @@ Python의 상태 판단 결과가 차량 동작으로 이어지도록 연동했�
 | 비전 오탐율(FPR) | 12.5% |
 | ECG 분류 정확도 | 89.0% |
 | PPG 분류 정확도 | 92.4% |
-
-비전 평가는 한 참가자 중심의 자체 촬영 영상으로 진행했습니다.
-다양한 운전자와 카메라 위치에서의 일반화 성능은 추가 검증 과제로 남겼습니다.
-차량 대응은 Unity 시뮬레이션 환경에서 검증했습니다.
 
 프로젝트를 완료하고 **2026-2 산학실전캡스톤 대상을 수상했습니다.**
